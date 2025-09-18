@@ -1,0 +1,55 @@
+{
+  "name": "flapcoin",
+  "version": "1.0.0",
+  "description": "FLAPCOIN - Flappy Bird game on Stellar network with XLM betting",
+  "main": "index.js",
+  "scripts": {
+    "setup": "./scripts/setup-development.sh",
+    "start": "cd frontend && npm start",
+    "build": "npm run build:contracts && npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:contracts": "cd contracts && stellar contract build",
+    "test": "npm run test:frontend && npm run test:contracts",
+    "test:frontend": "cd frontend && npm test",
+    "test:contracts": "cd contracts && cargo test",
+    "deploy": "./scripts/deploy-contracts.sh",
+    "deploy:testnet": "./scripts/deploy-contracts.sh testnet",
+    "deploy:mainnet": "./scripts/deploy-contracts.sh mainnet",
+    "dev": "concurrently \"npm run start\" \"npm run watch:contracts\"",
+    "watch:contracts": "cd contracts && cargo watch -x 'stellar contract build'",
+    "lint": "cd frontend && npm run lint",
+    "format": "cd frontend && npm run format && cd ../contracts && cargo fmt",
+    "clean": "rm -rf frontend/build frontend/node_modules contracts/target && npm run clean:deps",
+    "clean:deps": "cd frontend && rm -rf node_modules package-lock.json",
+    "reinstall": "npm run clean:deps && cd frontend && npm install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/flapcoin.git"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "blockchain",
+    "game",
+    "flappy-bird",
+    "xlm",
+    "cryptocurrency",
+    "dapp",
+    "web3"
+  ],
+  "author": "FLAPCOIN Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/flapcoin/issues"
+  },
+  "homepage": "https://github.com/yourusername/flapcoin#readme",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cargo-watch": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

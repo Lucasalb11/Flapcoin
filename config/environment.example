@@ -1,0 +1,91 @@
+# ========================================
+# FLAPCOIN - Telegram Mini App Configuration
+# ========================================
+
+# Environment
+NODE_ENV=development
+PORT=3001
+BOT_PORT=3002
+
+# ========================================
+# TELEGRAM BOT CONFIGURATION
+# ========================================
+# Obtenha seu token em: https://t.me/BotFather
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
+
+# URL do webhook para produção
+TELEGRAM_WEBHOOK_URL=https://your-domain.com/webhook
+TELEGRAM_WEBHOOK_SECRET=your_webhook_secret_here
+
+# URL do seu jogo (onde o mini app será hospedado)
+GAME_URL=http://localhost:3000
+
+# ========================================
+# STELLAR NETWORK CONFIGURATION
+# ========================================
+STELLAR_NETWORK=testnet
+STELLAR_HORIZON_URL=https://horizon-testnet.stellar.org
+STELLAR_PASSPHRASE=Test SDF Network ; September 2015
+
+# Conta mestre para distribuir recompensas XLM
+# ⚠️ IMPORTANTE: Mantenha essas chaves seguras!
+GAME_MASTER_SECRET_KEY=your_stellar_secret_key_here
+GAME_MASTER_PUBLIC_KEY=your_stellar_public_key_here
+
+# ========================================
+# DATABASE CONFIGURATION
+# ========================================
+MONGODB_URI=mongodb://localhost:27017/flapbird
+REDIS_URL=redis://localhost:6379
+
+# ========================================
+# SECURITY CONFIGURATION
+# ========================================
+JWT_SECRET=your_super_secure_jwt_secret_here
+JWT_EXPIRES_IN=7d
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+CORS_ORIGIN=http://localhost:3000
+
+# ========================================
+# GAME CONFIGURATION
+# ========================================
+# Recompensas em XLM
+GAME_REWARD_AMOUNT=1
+DAILY_REWARD_AMOUNT=5
+REFERRAL_REWARD_AMOUNT=10
+MIN_SCORE_FOR_REWARD=10
+
+# Multiplicador máximo
+MAX_MULTIPLIER=10.0
+MULTIPLIER_INCREMENT=0.1
+
+# ========================================
+# LOGGING CONFIGURATION
+# ========================================
+LOG_LEVEL=info
+LOG_FILE=logs/app.log
+
+# ========================================
+# EXTERNAL APIS
+# ========================================
+COINGECKO_API_URL=https://api.coingecko.com/api/v3
+
+# ========================================
+# FILE UPLOAD CONFIGURATION
+# ========================================
+MAX_FILE_SIZE=5242880
+UPLOAD_PATH=uploads/
+
+# ========================================
+# WEBSOCKET CONFIGURATION
+# ========================================
+WS_HEARTBEAT_INTERVAL=30000
+WS_CLOSE_TIMEOUT=60000
+
+# ========================================
+# DEVELOPMENT CONFIGURATION
+# ========================================
+DEV_AUTO_APPROVE_REWARDS=false
+DEV_MOCK_STELLAR_PAYMENTS=false
+DEV_SKIP_AUTH=false
